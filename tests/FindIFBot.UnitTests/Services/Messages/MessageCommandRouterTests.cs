@@ -49,7 +49,7 @@ namespace FindIFBot.UnitTests.Services.Messages
                 telegramOptions,
                 _logger,
                 helpHandler,
-                new PolicyHandler(),
+                new PolicyHandler(telegramOptions),
                 new SupportUsHandler(telegramOptions),
                 new ChannelLinkHandler(telegramOptions),
                 new VersionHandler(),
