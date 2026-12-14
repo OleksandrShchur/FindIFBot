@@ -2,6 +2,7 @@ using System.Text;
 using FindIFBot.Configuration;
 using FindIFBot.Domain;
 using FindIFBot.EF.Repositories;
+using FindIFBot.Helpers;
 using FindIFBot.Persistence;
 using FindIFBot.Utils;
 using Microsoft.Extensions.Options;
@@ -98,7 +99,7 @@ namespace FindIFBot.Services.Admin
 
             await _bot.SendMessage(
                 _options.AdminId,
-                $"Дії модерації до #<code>{stored.MessageId}</code>",
+                $"Дії модерації до #<code>{RequestIdFormatter.Format(stored.MessageId)}</code>",
                 linkPreviewOptions: NoPreview,
                 parseMode: ParseMode.Html,
                 replyMarkup: keyboard
@@ -111,7 +112,7 @@ namespace FindIFBot.Services.Admin
         {
             var userName = string.IsNullOrEmpty(userInfo.UserName) ? "—" : $"@{userInfo.UserName}";
             var sb = new StringBuilder();
-            sb.Append($"🆔 <b>ID запиту:</b> #<code>{stored.MessageId}</code>");
+            sb.Append($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(stored.MessageId)}</code>");
             sb.Append("\n\nІнформація про користувача:\n");
             sb.Append("<table bordered striped>");
             AppendRow(sb, "ID", userInfo.Id.ToString());
