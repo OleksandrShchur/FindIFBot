@@ -84,7 +84,7 @@ namespace FindIFBot.Services.Admin
             int? adminInfoMessageId,
             CancellationToken cancellationToken)
         {
-            var text = $"⏳ Нагадування: запит #<code>{userMessageId}</code> очікує дії адміна.";
+            var text = $"⏳ Нагадування: запит #<code>{RequestIdFormatter.Format(userMessageId)}</code> очікує дії адміна.";
 
             if (adminInfoMessageId is int replyTo)
             {

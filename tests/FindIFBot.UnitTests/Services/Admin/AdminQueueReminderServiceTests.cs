@@ -98,7 +98,7 @@ namespace FindIFBot.UnitTests.Services.Admin
 
             var sent = _bot.SingleRequest<SendMessageRequest>();
             sent.ChatId.Identifier.Should().Be(AdminId);
-            sent.Text.Should().Contain($"#<code>{UserMessageId}</code>");
+            sent.Text.Should().Contain($"#<code>{RequestIdFormatter.Format(UserMessageId)}</code>");
             sent.Text.Should().Contain("Нагадування");
             sent.ReplyParameters!.MessageId.Should().Be(AdminInfoMessageId);
             sent.ParseMode.Should().Be(ParseMode.Html);

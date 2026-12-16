@@ -68,7 +68,7 @@ namespace FindIFBot.Handlers
 
             foreach (var request in pending)
             {
-                var text = $"⏳ Запит #<code>{request.UserMessageId}</code> очікує дії адміна.";
+                var text = $"⏳ Запит #<code>{RequestIdFormatter.Format(request.UserMessageId)}</code> очікує дії адміна.";
 
                 if (request.AdminInfoMessageId is int adminInfoMessageId)
                 {

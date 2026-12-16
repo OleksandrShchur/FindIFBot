@@ -40,7 +40,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             sent.Text.Should().Contain("Запит відправлено на модерацію");
             sent.Text.Should().Contain("наші модератори скоро перевірять ваш допис");
             sent.Text.Should().NotContain("робочі години");
-            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{MessageId}</code>");
+            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(MessageId)}</code>");
         }
 
         [Fact]
@@ -57,7 +57,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             sent.Text.Should().Contain("робочі години — з 8:00 до 21:00");
             sent.Text.Should().Contain("київським часом");
             sent.Text.Should().NotContain("наші модератори скоро перевірять ваш допис");
-            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{MessageId}</code>");
+            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(MessageId)}</code>");
         }
 
         [Fact]
@@ -73,7 +73,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             sent.ParseMode.Should().Be(ParseMode.Html);
             sent.Text.Should().Contain("Готово");
             sent.Text.Should().Contain(channelLink);
-            sent.Text.Should().Contain($"Ваш запит <code>#{MessageId}</code> опубліковано");
+            sent.Text.Should().Contain($"Ваш запит <code>#{RequestIdFormatter.Format(MessageId)}</code> опубліковано");
         }
 
         [Fact]
@@ -86,7 +86,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             var sent = _bot.SingleRequest<SendMessageRequest>();
             sent.ReplyParameters!.MessageId.Should().Be(MessageId);
             sent.ParseMode.Should().Be(ParseMode.Html);
-            sent.Text.Should().Contain($"Запит <code>#{MessageId}</code> відхилено");
+            sent.Text.Should().Contain($"Запит <code>#{RequestIdFormatter.Format(MessageId)}</code> відхилено");
         }
 
         [Fact]
@@ -100,7 +100,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             sent.ReplyParameters!.MessageId.Should().Be(MessageId);
             sent.ParseMode.Should().Be(ParseMode.Html);
             sent.Text.Should().Contain("Схожий допис");
-            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{MessageId}</code>");
+            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(MessageId)}</code>");
         }
 
         [Fact]
@@ -129,7 +129,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             sent.ReplyParameters!.MessageId.Should().Be(MessageId);
             sent.ParseMode.Should().Be(ParseMode.Html);
             sent.Text.Should().Contain("реклам");
-            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{MessageId}</code>");
+            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(MessageId)}</code>");
         }
 
         [Fact]
@@ -147,7 +147,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             sent.Text.Should().Contain("Публікація оголошень про продаж товарів у каналі є платною");
             sent.Text.Should().Contain("вартість та умови розміщення");
             sent.Text.Should().Contain("напишіть нам у дірект каналу");
-            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{MessageId}</code>");
+            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(MessageId)}</code>");
 
             var keyboard = sent.ReplyMarkup.Should().BeOfType<InlineKeyboardMarkup>().Subject;
             var button = keyboard.InlineKeyboard.SelectMany(row => row).Single();
@@ -166,7 +166,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             sent.ReplyParameters!.MessageId.Should().Be(MessageId);
             sent.ParseMode.Should().Be(ParseMode.Html);
             sent.Text.Should().Contain("уточнення");
-            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{MessageId}</code>");
+            sent.Text.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(MessageId)}</code>");
 
             var keyboard = sent.ReplyMarkup.Should().BeOfType<InlineKeyboardMarkup>().Subject;
             var button = keyboard.InlineKeyboard.SelectMany(row => row).Single();

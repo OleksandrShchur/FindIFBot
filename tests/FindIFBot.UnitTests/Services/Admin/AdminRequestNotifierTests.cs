@@ -1,6 +1,7 @@
 using FindIFBot.Configuration;
 using FindIFBot.Domain;
 using FindIFBot.EF.Repositories;
+using FindIFBot.Helpers;
 using FindIFBot.Persistence;
 using FindIFBot.Services.Admin;
 using FindIFBot.UnitTests.TestSupport;
@@ -62,7 +63,7 @@ namespace FindIFBot.UnitTests.Services.Admin
             var first = _bot.SentRequests<SendRichMessageRequest>().Should().ContainSingle().Subject;
             var html = first.RichMessage.Html!;
             html.Should().Contain("Інформація про користувача");
-            html.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{MessageId}</code>");
+            html.Should().Contain($"🆔 <b>ID запиту:</b> #<code>{RequestIdFormatter.Format(MessageId)}</code>");
             html.Should().Contain($"<tr><td>ID</td><td>{UserId}</td></tr>");
             html.Should().Contain("<tr><td>UserName</td><td>@demo_user</td></tr>");
             html.Should().Contain("<tr><td>First Name</td><td>Ada</td></tr>");

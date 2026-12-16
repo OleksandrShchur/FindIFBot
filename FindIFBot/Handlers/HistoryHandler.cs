@@ -121,7 +121,7 @@ namespace FindIFBot.Handlers
                 foreach (var (index, req) in pending.Index())
                 {
                     var itemText = $"<b>{index + 1}.</b>\n";
-                    itemText += $"🆔 <b>ID запиту:</b> <code>{req.UserMessageId}</code>\n\n";
+                    itemText += $"🆔 <b>ID запиту:</b> <code>{RequestIdFormatter.Format(req.UserMessageId)}</code>\n\n";
                     pendingMessageIds.Add(req.UserMessageId);
                     pendingText += itemText;
                 }
